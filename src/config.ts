@@ -4,7 +4,7 @@ import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
 
 const ConfigSchema = z.object({
-  model: z.string().default('claude-sonnet-4-20250514'),
+  model: z.string().default('claude-sonnet-5-5'),
   provider: z.enum(['anthropic', 'openai']).default('anthropic'),
   base_url: z.string().optional(),
   api_key_env: z.string().optional(),
@@ -24,9 +24,9 @@ const CONFIG_FILES = ['.mcp-review.yml', '.mcp-review.yaml', '.mcp-review.json']
 export const MODEL_ALIAS_NAMES = ['qwen3-coder', 'deepseek', 'kimi'] as const;
 
 export const KNOWN_MODELS = [
-  'claude-sonnet-4-20250514',
-  'claude-opus-4-20250514',
-  'claude-haiku-3-5-20241022',
+  'claude-sonnet-5-5',
+  'claude-opus-5-5',
+  'claude-haiku-5-5',
   'deepseek-chat',
   'kimi-k2.5',
   'qwen/qwen3-coder',

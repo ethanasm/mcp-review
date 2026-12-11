@@ -56,7 +56,7 @@ const defaultPrefetched = {
 };
 
 const defaultConfig = {
-  model: 'claude-sonnet-4-20250514',
+  model: 'claude-sonnet-5-5',
   provider: 'anthropic' as const,
   focus: [] as string[],
   ignore: [] as string[],

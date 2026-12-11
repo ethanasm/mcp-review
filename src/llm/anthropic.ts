@@ -15,6 +15,13 @@ const MAX_RETRIES = 3;
 /** Base delay in ms for exponential backoff on rate-limit errors. */
 const RETRY_BASE_DELAY_MS = 30_000;
 
+/**
+ * Floor for max_tokens. Current Claude models think on every turn and the
+ * thinking counts toward max_tokens, so the host's 4k text budget would cut
+ * replies off.
+ */
+const MIN_MAX_TOKENS = 16_000;
+
 export interface AnthropicProviderOptions {
   /** Optional spinner for user feedback during retries. */
   spinner?: Ora;
@@ -69,16 +76,22 @@ export function createAnthropicProvider(opts: AnthropicProviderOptions = {}): LL
   }
 
   function normalizeResponse(msg: Anthropic.Message): LLMResponse {
-    const content: ContentBlock[] = msg.content.map((block) => {
+    // The pinned SDK types only know text and tool_use; at runtime the API also
+    // returns thinking blocks, which must go back unchanged on later turns.
+    const content: ContentBlock[] = (msg.content as { type: string }[]).map((block) => {
       if (block.type === 'tool_use') {
+        const toolUse = block as Anthropic.ToolUseBlock;
         return {
           type: 'tool_use' as const,
-          id: block.id,
-          name: block.name,
-          input: block.input as Record<string, unknown>,
+          id: toolUse.id,
+          name: toolUse.name,
+          input: toolUse.input as Record<string, unknown>,
         } satisfies ToolUseBlock;
       }
-      return { type: 'text' as const, text: (block as Anthropic.TextBlock).text };
+      if (block.type === 'text') {
+        return { type: 'text' as const, text: (block as Anthropic.TextBlock).text };
+      }
+      return { type: 'opaque' as const, raw: block };
     });
 
     let stopReason: LLMResponse['stopReason'];
@@ -136,18 +149,24 @@ export function createAnthropicProvider(opts: AnthropicProviderOptions = {}): LL
               input: block.input,
             };
           }
+          if (block.type === 'opaque') {
+            return block.raw;
+          }
           return { type: 'text' as const, text: block.text };
         });
         return { role: m.role, content: blocks } as Anthropic.MessageParam;
       });
 
-      const params: Anthropic.MessageCreateParamsNonStreaming = {
+      const hasTools = tools !== undefined && tools.length > 0;
+      const params = {
         model: request.model,
-        max_tokens: request.max_tokens,
+        max_tokens: Math.max(request.max_tokens, MIN_MAX_TOKENS),
         system: request.system,
         messages,
-        ...(tools && tools.length > 0 ? { tools } : {}),
-      };
+        ...(hasTools ? { tools } : {}),
+        // `none` postdates the pinned SDK's ToolChoice type.
+        ...(hasTools && request.toolChoice === 'none' ? { tool_choice: { type: 'none' } } : {}),
+      } as Anthropic.MessageCreateParamsNonStreaming;
 
       const msg = await callWithRetry(params);
       return normalizeResponse(msg);

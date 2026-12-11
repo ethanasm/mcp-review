@@ -2,7 +2,7 @@
 # Copy this file to .mcp-review.yml in your project root
 
 # Model to use for reviews (optional)
-# model: claude-sonnet-4-20250514
+# model: claude-sonnet-5-5
 
 # Focus areas for review (optional)
 # focus:

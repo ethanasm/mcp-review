@@ -3,7 +3,7 @@ import { renderReview } from '../src/output.js';
 import type { ReviewResult, ReviewerOptions } from '../src/reviewer.js';
 
 const baseOptions: ReviewerOptions = {
-  model: 'claude-sonnet-4-20250514',
+  model: 'claude-sonnet-5-5',
   focus: [],
   ignore: [],
   conventions: [],

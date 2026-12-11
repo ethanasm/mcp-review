@@ -19,9 +19,11 @@ interface ModelPricing {
 }
 
 const MODEL_PRICING: Record<string, ModelPricing> = {
-  'claude-sonnet-4-20250514': { inputPerMTok: 3, outputPerMTok: 15 },
-  'claude-opus-4-20250514': { inputPerMTok: 15, outputPerMTok: 75 },
-  'claude-haiku-3-5-20241022': { inputPerMTok: 0.8, outputPerMTok: 4 },
+  'claude-sonnet-5-5': { inputPerMTok: 2, outputPerMTok: 10 },
+  'claude-opus-5-5': { inputPerMTok: 4, outputPerMTok: 20 },
+  // Prompts over 100K tokens bill at $0.50 / $2.50; the tracker only sees
+  // cumulative totals, so this uses the base tier.
+  'claude-haiku-5-5': { inputPerMTok: 0.1, outputPerMTok: 0.5 },
   'deepseek-chat': { inputPerMTok: 0.14, outputPerMTok: 0.28 },
   'kimi-k2.5': { inputPerMTok: 0.6, outputPerMTok: 3 },
   'qwen/qwen3-coder': { inputPerMTok: 0, outputPerMTok: 0 },

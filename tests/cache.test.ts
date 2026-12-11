@@ -10,7 +10,7 @@ const CACHE_DIR = '.mcp-review-cache';
 
 function makeConfig(overrides: Partial<Config> = {}): Config {
   return {
-    model: 'claude-sonnet-4-20250514',
+    model: 'claude-sonnet-5-5',
     focus: [],
     ignore: [],
     conventions: [],
@@ -46,37 +46,29 @@ afterEach(async () => {
 describe('getCacheKey', () => {
   it('returns a deterministic hash', () => {
     const config = makeConfig();
-    const key1 = getCacheKey('diff content', config, 'claude-sonnet-4-20250514');
-    const key2 = getCacheKey('diff content', config, 'claude-sonnet-4-20250514');
+    const key1 = getCacheKey('diff content', config, 'claude-sonnet-5-5');
+    const key2 = getCacheKey('diff content', config, 'claude-sonnet-5-5');
     expect(key1).toBe(key2);
     expect(key1).toMatch(/^[a-f0-9]{64}$/);
   });
 
   it('produces different keys for different inputs', () => {
     const config = makeConfig();
-    const key1 = getCacheKey('diff A', config, 'claude-sonnet-4-20250514');
-    const key2 = getCacheKey('diff B', config, 'claude-sonnet-4-20250514');
+    const key1 = getCacheKey('diff A', config, 'claude-sonnet-5-5');
+    const key2 = getCacheKey('diff B', config, 'claude-sonnet-5-5');
     expect(key1).not.toBe(key2);
   });
 
   it('produces different keys for different models', () => {
     const config = makeConfig();
-    const key1 = getCacheKey('diff', config, 'claude-sonnet-4-20250514');
-    const key2 = getCacheKey('diff', config, 'claude-opus-4-20250514');
+    const key1 = getCacheKey('diff', config, 'claude-sonnet-5-5');
+    const key2 = getCacheKey('diff', config, 'claude-opus-5-5');
     expect(key1).not.toBe(key2);
   });
 
   it('produces different keys for different configs', () => {
-    const key1 = getCacheKey(
-      'diff',
-      makeConfig({ focus: ['security'] }),
-      'claude-sonnet-4-20250514',
-    );
-    const key2 = getCacheKey(
-      'diff',
-      makeConfig({ focus: ['performance'] }),
-      'claude-sonnet-4-20250514',
-    );
+    const key1 = getCacheKey('diff', makeConfig({ focus: ['security'] }), 'claude-sonnet-5-5');
+    const key2 = getCacheKey('diff', makeConfig({ focus: ['performance'] }), 'claude-sonnet-5-5');
     expect(key1).not.toBe(key2);
   });
 });
@@ -85,7 +77,7 @@ describe('cacheReview and getCachedReview', () => {
   it('cache hit returns stored result', async () => {
     const config = makeConfig();
     const diff = 'some diff content';
-    const model = 'claude-sonnet-4-20250514';
+    const model = 'claude-sonnet-5-5';
 
     await cacheReview(diff, config, model, sampleResult, projectRoot);
     const result = await getCachedReview(diff, config, model, projectRoot);
@@ -98,7 +90,7 @@ describe('cacheReview and getCachedReview', () => {
     const result = await getCachedReview(
       'nonexistent diff',
       config,
-      'claude-sonnet-4-20250514',
+      'claude-sonnet-5-5',
       projectRoot,
     );
     expect(result).toBeNull();
@@ -107,7 +99,7 @@ describe('cacheReview and getCachedReview', () => {
   it('corrupt cache file returns null', async () => {
     const config = makeConfig();
     const diff = 'corrupt test';
-    const model = 'claude-sonnet-4-20250514';
+    const model = 'claude-sonnet-5-5';
     const key = getCacheKey(diff, config, model);
 
     const cacheDir = join(projectRoot, CACHE_DIR);
@@ -121,7 +113,7 @@ describe('cacheReview and getCachedReview', () => {
   it('returns null for cache entry with wrong version', async () => {
     const config = makeConfig();
     const diff = 'version mismatch test';
-    const model = 'claude-sonnet-4-20250514';
+    const model = 'claude-sonnet-5-5';
     const key = getCacheKey(diff, config, model);
 
     const cacheDir = join(projectRoot, CACHE_DIR);
@@ -140,7 +132,7 @@ describe('cacheReview and getCachedReview', () => {
     const config = makeConfig({ no_cache: false });
     const noCacheConfig = makeConfig({ no_cache: true });
     const diff = 'no cache test';
-    const model = 'claude-sonnet-4-20250514';
+    const model = 'claude-sonnet-5-5';
 
     await cacheReview(diff, config, model, sampleResult, projectRoot);
     const result = await getCachedReview(diff, noCacheConfig, model, projectRoot);
@@ -150,7 +142,7 @@ describe('cacheReview and getCachedReview', () => {
   it('config.no_cache bypasses write', async () => {
     const config = makeConfig({ no_cache: true });
     const diff = 'no cache write test';
-    const model = 'claude-sonnet-4-20250514';
+    const model = 'claude-sonnet-5-5';
 
     await cacheReview(diff, config, model, sampleResult, projectRoot);
 
@@ -163,7 +155,7 @@ describe('cacheReview and getCachedReview', () => {
   it('creates cache directory if it does not exist', async () => {
     const config = makeConfig();
     const diff = 'mkdir test';
-    const model = 'claude-sonnet-4-20250514';
+    const model = 'claude-sonnet-5-5';
 
     await cacheReview(diff, config, model, sampleResult, projectRoot);
 
@@ -180,7 +172,7 @@ describe('cacheReview and getCachedReview', () => {
 describe('cacheReview edge cases', () => {
   it('handles empty diff string', async () => {
     const config = makeConfig();
-    const model = 'claude-sonnet-4-20250514';
+    const model = 'claude-sonnet-5-5';
 
     await cacheReview('', config, model, sampleResult, projectRoot);
     const result = await getCachedReview('', config, model, projectRoot);
@@ -190,7 +182,7 @@ describe('cacheReview edge cases', () => {
   it('overwrites existing cache entry with same key', async () => {
     const config = makeConfig();
     const diff = 'overwrite test';
-    const model = 'claude-sonnet-4-20250514';
+    const model = 'claude-sonnet-5-5';
 
     const updatedResult: ReviewResult = {
       ...sampleResult,
@@ -210,7 +202,7 @@ describe('cacheReview edge cases', () => {
   it('handles result with empty finding arrays', async () => {
     const config = makeConfig();
     const diff = 'empty findings';
-    const model = 'claude-sonnet-4-20250514';
+    const model = 'claude-sonnet-5-5';
 
     const emptyResult: ReviewResult = {
       critical: [],
@@ -228,7 +220,7 @@ describe('cacheReview edge cases', () => {
   it('returns null for empty JSON file', async () => {
     const config = makeConfig();
     const diff = 'empty file test';
-    const model = 'claude-sonnet-4-20250514';
+    const model = 'claude-sonnet-5-5';
     const key = getCacheKey(diff, config, model);
 
     const cacheDir = join(projectRoot, CACHE_DIR);
@@ -242,7 +234,7 @@ describe('cacheReview edge cases', () => {
   it('returns null for cache entry missing result field', async () => {
     const config = makeConfig();
     const diff = 'missing result field';
-    const model = 'claude-sonnet-4-20250514';
+    const model = 'claude-sonnet-5-5';
     const key = getCacheKey(diff, config, model);
 
     const cacheDir = join(projectRoot, CACHE_DIR);
@@ -262,7 +254,7 @@ describe('cacheReview edge cases', () => {
 describe('clearCache', () => {
   it('removes cached files', async () => {
     const config = makeConfig();
-    const model = 'claude-sonnet-4-20250514';
+    const model = 'claude-sonnet-5-5';
 
     await cacheReview('diff1', config, model, sampleResult, projectRoot);
     await cacheReview('diff2', config, model, sampleResult, projectRoot);
@@ -281,7 +273,7 @@ describe('clearCache', () => {
 
   it('leaves non-JSON files untouched', async () => {
     const config = makeConfig();
-    const model = 'claude-sonnet-4-20250514';
+    const model = 'claude-sonnet-5-5';
 
     await cacheReview('diff', config, model, sampleResult, projectRoot);
 

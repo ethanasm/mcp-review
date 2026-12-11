@@ -22,7 +22,7 @@ describe('loadConfig', () => {
 
     const config = await loadConfig('/fake/dir');
     expect(config).toEqual({
-      model: 'claude-sonnet-4-20250514',
+      model: 'claude-sonnet-5-5',
       provider: 'anthropic',
       focus: [],
       ignore: [],
@@ -35,10 +35,10 @@ describe('loadConfig', () => {
 
   it('loads and parses a YAML config file', async () => {
     vi.mocked(existsSync).mockImplementation((path) => String(path).endsWith('.mcp-review.yml'));
-    vi.mocked(readFile).mockResolvedValue('model: claude-opus-4-20250514\nfocus:\n  - security\n');
+    vi.mocked(readFile).mockResolvedValue('model: claude-opus-5-5\nfocus:\n  - security\n');
 
     const config = await loadConfig('/fake/dir');
-    expect(config.model).toBe('claude-opus-4-20250514');
+    expect(config.model).toBe('claude-opus-5-5');
     expect(config.focus).toEqual(['security']);
   });
 
@@ -59,14 +59,14 @@ describe('loadConfig', () => {
     vi.mocked(readFile).mockResolvedValue('{{invalid yaml');
 
     const config = await loadConfig('/fake/dir');
-    expect(config.model).toBe('claude-sonnet-4-20250514');
+    expect(config.model).toBe('claude-sonnet-5-5');
   });
 });
 
 describe('mergeConfig', () => {
   it('overrides base values with defined overrides', () => {
     const base = {
-      model: 'claude-sonnet-4-20250514',
+      model: 'claude-sonnet-5-5',
       focus: [],
       ignore: [],
       conventions: [],
@@ -74,15 +74,15 @@ describe('mergeConfig', () => {
       context_lines: 5,
     };
 
-    const result = mergeConfig(base, { model: 'claude-opus-4-20250514', focus: ['security'] });
-    expect(result.model).toBe('claude-opus-4-20250514');
+    const result = mergeConfig(base, { model: 'claude-opus-5-5', focus: ['security'] });
+    expect(result.model).toBe('claude-opus-5-5');
     expect(result.focus).toEqual(['security']);
     expect(result.max_files).toBe(20);
   });
 
   it('ignores undefined overrides', () => {
     const base = {
-      model: 'claude-sonnet-4-20250514',
+      model: 'claude-sonnet-5-5',
       focus: ['perf'],
       ignore: [],
       conventions: [],
@@ -91,7 +91,7 @@ describe('mergeConfig', () => {
     };
 
     const result = mergeConfig(base, { model: undefined });
-    expect(result.model).toBe('claude-sonnet-4-20250514');
+    expect(result.model).toBe('claude-sonnet-5-5');
     expect(result.focus).toEqual(['perf']);
   });
 });
@@ -106,7 +106,7 @@ describe('KNOWN_MODELS', () => {
 
   it('includes full model IDs', () => {
     const models = KNOWN_MODELS as readonly string[];
-    expect(models).toContain('claude-sonnet-4-20250514');
+    expect(models).toContain('claude-sonnet-5-5');
     expect(models).toContain('deepseek-chat');
     expect(models).toContain('qwen/qwen3-coder:free');
   });

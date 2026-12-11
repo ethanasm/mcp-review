@@ -125,7 +125,7 @@ git commit -qm "add sample" >/dev/null 2>&1
 # the CLI would then exit before starting any server.
 OUTPUT="$(ANTHROPIC_API_KEY=sk-smoke-test-not-a-real-key \
   run_with_timeout 120 "$CONSUMER/node_modules/.bin/mcp-review" HEAD~0..HEAD \
-  --provider anthropic --model claude-sonnet-4-20250514 --verbose 2>&1)"
+  --provider anthropic --model claude-sonnet-5-5 --verbose 2>&1)"
 CLI_RC=$?
 
 # 124 is the timeout exit code. Call it out by name rather than letting it look

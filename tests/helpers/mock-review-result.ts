@@ -94,13 +94,13 @@ export function createMockDiffStats(overrides?: Partial<DiffStats>): DiffStats {
  *
  * @example
  * ```ts
- * const config = createMockConfig({ model: 'claude-opus-4-20250514', focus: ['security'] });
+ * const config = createMockConfig({ model: 'claude-opus-5-5', focus: ['security'] });
  * expect(config.max_files).toBe(20);
  * ```
  */
 export function createMockConfig(overrides?: Partial<Config>): Config {
   return {
-    model: 'claude-sonnet-4-20250514',
+    model: 'claude-sonnet-5-5',
     focus: [],
     ignore: [],
     conventions: [],

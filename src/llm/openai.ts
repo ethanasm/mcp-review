@@ -290,7 +290,9 @@ export function createOpenAIProvider(opts: OpenAIProviderOptions): LLMProvider {
         messages: buildMessages(request),
       };
 
-      const tools = buildTools(request);
+      // OpenAI-compatible endpoints vary in tool_choice support; dropping the
+      // tools is the portable way to ask for a final answer.
+      const tools = request.toolChoice === 'none' ? undefined : buildTools(request);
       if (tools) {
         body.tools = tools;
         body.tool_choice = 'auto';

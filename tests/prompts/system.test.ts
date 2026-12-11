@@ -3,7 +3,7 @@ import type { Config } from '../../src/config.js';
 import { getInitialPrompt, getSystemPrompt } from '../../src/prompts/system.js';
 
 const baseConfig: Config = {
-  model: 'claude-sonnet-4-20250514',
+  model: 'claude-sonnet-5-5',
   focus: [],
   ignore: [],
   conventions: [],

@@ -121,7 +121,7 @@ describe('createReviewer', () => {
   it('review method returns result with spinner integration', async () => {
     const { createReviewer } = await import('../src/reviewer.js');
     const reviewer = createReviewer({
-      model: 'claude-sonnet-4-20250514',
+      model: 'claude-sonnet-5-5',
       focus: [],
       ignore: [],
       conventions: [],

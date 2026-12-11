@@ -330,7 +330,7 @@ mcp-git-reviewer/
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `ANTHROPIC_API_KEY` | Yes | Claude API key |
-| `MCP_REVIEW_MODEL` | No | Default model (default: `claude-sonnet-4-20250514`) |
+| `MCP_REVIEW_MODEL` | No | Default model (default: `claude-sonnet-5-5`) |
 | `MCP_REVIEW_DEBUG` | No | Enable debug logging |
 
 ---

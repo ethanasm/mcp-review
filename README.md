@@ -253,7 +253,7 @@ mcp-review HEAD~1 --model qwen3-coder
 
 ### Providers
 
-- **Anthropic** (default) — Uses the Anthropic SDK. Models: `claude-sonnet-4-20250514`, `claude-opus-4-20250514`, `claude-haiku-3-5-20241022`
+- **Anthropic** (default) — Uses the Anthropic SDK. Models: `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-haiku-5-5`
 - **OpenAI-compatible** — Works with any endpoint implementing the OpenAI chat completions API: OpenRouter, DeepSeek, Kimi/Moonshot, and others
 
 ## Configuration
@@ -277,7 +277,7 @@ All config fields:
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
-| `model` | string | `claude-sonnet-4-20250514` | Model name or alias |
+| `model` | string | `claude-sonnet-5-5` | Model name or alias |
 | `provider` | `anthropic` \| `openai` | `anthropic` | LLM provider (auto-set by aliases) |
 | `base_url` | string | — | Base URL for OpenAI-compatible API |
 | `api_key_env` | string | — | Env var name for API key |

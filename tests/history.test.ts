@@ -36,7 +36,7 @@ beforeEach(() => {
 const sampleEntry: UsageHistoryEntry = {
   timestamp: 1700000000000,
   range: 'HEAD~1..HEAD',
-  model: 'claude-sonnet-4-20250514',
+  model: 'claude-sonnet-5-5',
   inputTokens: 1000,
   outputTokens: 500,
   estimatedCost: 0.0105,
@@ -163,7 +163,7 @@ describe('formatUsageReport', () => {
       {
         timestamp: 1700000001000,
         range: 'staged changes',
-        model: 'claude-sonnet-4-20250514',
+        model: 'claude-sonnet-5-5',
         inputTokens: 0,
         outputTokens: 0,
         estimatedCost: 0,
@@ -195,7 +195,7 @@ describe('formatUsageReport', () => {
     const entries: UsageHistoryEntry[] = Array.from({ length: 15 }, (_, i) => ({
       timestamp: 1700000000000 + i * 1000,
       range: `range-${i}`,
-      model: 'claude-sonnet-4-20250514',
+      model: 'claude-sonnet-5-5',
       inputTokens: 100,
       outputTokens: 50,
       estimatedCost: 0.001,
