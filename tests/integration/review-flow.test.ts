@@ -70,7 +70,7 @@ describe('Review Flow Integration', { timeout: 30000 }, () => {
       });
 
       const response = await client.messages.create({
-        model: 'claude-sonnet-4-20250514',
+        model: 'claude-sonnet-5-5',
         max_tokens: 4096,
         system: 'You are a code reviewer.',
         messages: [{ role: 'user', content: 'Review this diff.' }],
@@ -81,7 +81,7 @@ describe('Review Flow Integration', { timeout: 30000 }, () => {
       expect(response.content[0]!.type).toBe('text');
       expect(response.stop_reason).toBe('end_turn');
       expect(getCallHistory()).toHaveLength(1);
-      expect(getCallHistory()[0]!.model).toBe('claude-sonnet-4-20250514');
+      expect(getCallHistory()[0]!.model).toBe('claude-sonnet-5-5');
     });
 
     it('tracks multiple calls in order', async () => {
@@ -105,7 +105,7 @@ describe('Review Flow Integration', { timeout: 30000 }, () => {
       });
 
       await client.messages.create({
-        model: 'claude-sonnet-4-20250514',
+        model: 'claude-sonnet-5-5',
         max_tokens: 4096,
         system: '',
         messages: [{ role: 'user', content: 'First call' }],
@@ -113,7 +113,7 @@ describe('Review Flow Integration', { timeout: 30000 }, () => {
       });
 
       await client.messages.create({
-        model: 'claude-sonnet-4-20250514',
+        model: 'claude-sonnet-5-5',
         max_tokens: 4096,
         system: '',
         messages: [{ role: 'user', content: 'Second call' }],
@@ -127,7 +127,7 @@ describe('Review Flow Integration', { timeout: 30000 }, () => {
       const { client, getCallHistory, reset } = createMockAnthropicClient();
 
       await client.messages.create({
-        model: 'claude-sonnet-4-20250514',
+        model: 'claude-sonnet-5-5',
         max_tokens: 4096,
         system: '',
         messages: [],
@@ -172,7 +172,7 @@ describe('Review Flow Integration', { timeout: 30000 }, () => {
       const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
       try {
         renderReview(result, {
-          model: 'claude-sonnet-4-20250514',
+          model: 'claude-sonnet-5-5',
           focus: [],
           ignore: [],
           conventions: [],
@@ -199,7 +199,7 @@ describe('Review Flow Integration', { timeout: 30000 }, () => {
       const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
       try {
         renderReview(result, {
-          model: 'claude-sonnet-4-20250514',
+          model: 'claude-sonnet-5-5',
           focus: [],
           ignore: [],
           conventions: [],
@@ -225,7 +225,7 @@ describe('Review Flow Integration', { timeout: 30000 }, () => {
       const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
       try {
         renderReview(result, {
-          model: 'claude-sonnet-4-20250514',
+          model: 'claude-sonnet-5-5',
           focus: [],
           ignore: [],
           conventions: [],

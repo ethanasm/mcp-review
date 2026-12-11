@@ -144,7 +144,7 @@ describe('handleGetProjectConventions', () => {
   it('falls back to .mcp-review.yaml', async () => {
     vi.mocked(readFile).mockImplementation(async (path) => {
       if (String(path).endsWith('.mcp-review.yaml')) {
-        return 'model: claude-opus-4-20250514\n';
+        return 'model: claude-opus-5-5\n';
       }
       throw new Error('ENOENT');
     });
@@ -152,7 +152,7 @@ describe('handleGetProjectConventions', () => {
     const result = await handleGetProjectConventions({ project_root: '/project' });
     const parsed = JSON.parse(result);
 
-    expect(parsed.model).toBe('claude-opus-4-20250514');
+    expect(parsed.model).toBe('claude-opus-5-5');
   });
 
   it('returns message when no config file found', async () => {

@@ -161,7 +161,7 @@ export function createMockAnthropicClient(options: MockAnthropicOptions = {}) {
       type: 'message',
       role: 'assistant',
       content: response.content,
-      model: (params.model as string) ?? 'claude-sonnet-4-20250514',
+      model: (params.model as string) ?? 'claude-sonnet-5-5',
       stop_reason: response.stop_reason,
       usage: response.usage ?? { input_tokens: 500, output_tokens: 250 },
     };

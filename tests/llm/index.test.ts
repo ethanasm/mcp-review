@@ -33,7 +33,7 @@ describe('resolveModelAlias', () => {
   });
 
   it('returns undefined for non-alias model names', () => {
-    expect(resolveModelAlias('claude-sonnet-4-20250514')).toBeUndefined();
+    expect(resolveModelAlias('claude-sonnet-5-5')).toBeUndefined();
     expect(resolveModelAlias('deepseek-chat')).toBeUndefined();
     expect(resolveModelAlias('qwen/qwen3-coder:free')).toBeUndefined();
     expect(resolveModelAlias('unknown-model')).toBeUndefined();

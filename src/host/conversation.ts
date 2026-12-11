@@ -423,13 +423,15 @@ Analyzing ${stats.filesChanged} files. Use the available tools to understand the
         debug('llm', `Reached max tool rounds (${MAX_TOOL_ROUNDS}), forcing final response`);
       }
 
-      // Continue conversation — drop tools if at limit so the model must produce text
+      // Continue conversation. At the limit, keep the same tools declared but
+      // disallow calls so the model must produce text.
       const endApiCall = timer('llm', `API call #${++turnNumber}`);
       response = await this.provider.call({
         model: this.options.model,
         max_tokens: 4096,
         system: getSystemPrompt(this.options),
-        ...(atLimit ? {} : { tools }),
+        tools,
+        ...(atLimit ? { toolChoice: 'none' as const } : {}),
         messages,
       });
       const apiCallMs = endApiCall();

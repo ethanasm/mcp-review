@@ -19,7 +19,17 @@ export interface ToolUseBlock {
   input: Record<string, unknown>;
 }
 
-export type ContentBlock = TextBlock | ToolUseBlock;
+/**
+ * A provider-specific block the host does not interpret, such as an Anthropic
+ * `thinking` block. Kept in history and sent back to the same provider
+ * byte-for-byte; other providers skip it.
+ */
+export interface OpaqueBlock {
+  type: 'opaque';
+  raw: unknown;
+}
+
+export type ContentBlock = TextBlock | ToolUseBlock | OpaqueBlock;
 
 // ─── Tool definitions ──────────────────────────────────────────────────
 
@@ -49,6 +59,12 @@ export interface LLMRequest {
   system: string;
   messages: LLMMessage[];
   tools?: ToolDefinition[];
+  /**
+   * `'none'` asks for a final text answer while still declaring `tools`.
+   * Keeping the tools array identical across turns matters on Anthropic
+   * models that check replayed thinking blocks against the request prefix.
+   */
+  toolChoice?: 'auto' | 'none';
 }
 
 export interface LLMResponse {
