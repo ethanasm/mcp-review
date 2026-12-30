@@ -1,5 +1,7 @@
 # Agent Team Design: mcp-git-reviewer Implementation
 
+> Historical: the February 2026 build plan, kept for reference. The status and gaps below are as of then, not now.
+
 ## The Squad
 
 | #  | Name       | Role                          | Personality |

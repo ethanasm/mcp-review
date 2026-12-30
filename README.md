@@ -320,6 +320,8 @@ Each tool server is a standalone MCP server using stdio transport. The host disc
 
 Reviews are cached by content hash. Repeated reviews of the same diff skip the API call entirely.
 
+More detail: [MCP host architecture](docs/mcp-host-architecture.md) and the [decision records](docs/adr/).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
