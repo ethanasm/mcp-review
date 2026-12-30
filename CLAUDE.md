@@ -285,6 +285,7 @@ mcp-git-reviewer/
 ├── CLAUDE.md              # This file
 ├── README.md
 ├── .mcp-review.yml.example
+├── docs/                  # Host architecture, decision records (adr/), old build plan
 │
 ├── src/
 │   ├── cli.ts             # Entry point, arg parsing
