@@ -1,5 +1,7 @@
 # MCP Host Architecture
 
+> Partly a design, not current behavior: the two-model gather/analyze flow, its flags and config, and the five-round limit ([ADR-002](adr/002-multi-model-gather-analyze.md)) are not implemented. The code uses one model and at most two tool rounds.
+
 ## Overview
 
 `mcp-git-reviewer` is an **MCP host** application. It has an orchestration layer that manages the full lifecycle of multiple MCP tool servers and coordinates an LLM conversation across them.
